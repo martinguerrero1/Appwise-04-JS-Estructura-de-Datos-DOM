@@ -11,6 +11,10 @@
 -------------------------------------------------------------------------- */
 function soloAdultos(edades) {
   // TU CÓDIGO AQUÍ 👇
+  let edadesMayores = edades.filter(edad => {
+    return edad >= 18;
+  })
+  return edadesMayores
 }
 
 /* --------------------------------------------------------------------------
@@ -20,6 +24,10 @@ function soloAdultos(edades) {
 -------------------------------------------------------------------------- */
 function palabrasLargas(palabras) {
   // TU CÓDIGO AQUÍ 👇
+  let palabrasCincoCaracteres = palabras.filter(palabra => {
+    return palabra.length > 5;
+  })
+  return palabrasCincoCaracteres;
 }
 
 /* --------------------------------------------------------------------------
@@ -29,6 +37,10 @@ function palabrasLargas(palabras) {
 -------------------------------------------------------------------------- */
 function enStock(productos) {
   // TU CÓDIGO AQUÍ 👇
+  let stockTrue = productos.filter(producto => {
+    return producto.enStock == true;
+  })
+  return stockTrue
 }
 
 /* --------------------------------------------------------------------------
@@ -38,6 +50,8 @@ function enStock(productos) {
 -------------------------------------------------------------------------- */
 function sinNegativos(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  let numerosMayores = numeros.filter(num => num >= 0)
+  return numerosMayores;
 }
 
 /* --------------------------------------------------------------------------
@@ -47,6 +61,10 @@ function sinNegativos(numeros) {
 -------------------------------------------------------------------------- */
 function emailsValidos(emails) {
   // TU CÓDIGO AQUÍ 👇
+  let emailsVerificados = emails.filter(email => {
+    return email.includes('@') && email.includes('.')
+  })
+  return emailsVerificados;
 }
 
 /* --------------------------------------------------------------------------
