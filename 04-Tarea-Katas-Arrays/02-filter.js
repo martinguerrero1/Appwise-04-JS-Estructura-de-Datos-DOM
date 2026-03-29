@@ -74,6 +74,8 @@ function emailsValidos(emails) {
 -------------------------------------------------------------------------- */
 function solosPares(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  let numerosPares = numeros.filter(num => num%2 == 0)
+  return numerosPares;
 }
 
 /* --------------------------------------------------------------------------
@@ -83,6 +85,10 @@ function solosPares(numeros) {
 -------------------------------------------------------------------------- */
 function usuariosActivos(usuarios) {
   // TU CÓDIGO AQUÍ 👇
+  let usuariosActivos = usuarios.filter(usuario => {
+    return usuario.activo == true;
+  })
+  return usuariosActivos;
 }
 
 /* --------------------------------------------------------------------------
@@ -93,6 +99,8 @@ function usuariosActivos(usuarios) {
 -------------------------------------------------------------------------- */
 function eliminarFalsy(arr) {
   // TU CÓDIGO AQUÍ 👇
+  let valoresTruthy = arr.filter(elemento => elemento);
+  return valoresTruthy;
 }
 
 /* --------------------------------------------------------------------------
@@ -103,6 +111,10 @@ function eliminarFalsy(arr) {
 -------------------------------------------------------------------------- */
 function filtroPrecio(precios, rango) {
   // TU CÓDIGO AQUÍ 👇
+  let preciosFiltrados = precios.filter(precio => {
+    return precio >= rango.min && precio <= rango.max;
+  })
+  return preciosFiltrados;
 }
 
 /* --------------------------------------------------------------------------
@@ -113,6 +125,8 @@ function filtroPrecio(precios, rango) {
 -------------------------------------------------------------------------- */
 function sinDuplicados(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  let numerosNoDuplicados = numeros.filter((num,index) => numeros.indexOf(num) == index) 
+  return numerosNoDuplicados;
 }
 
 // 🚨 ¡NO TOCAR ESTA LÍNEA!

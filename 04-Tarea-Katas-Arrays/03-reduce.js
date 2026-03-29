@@ -11,6 +11,8 @@
 -------------------------------------------------------------------------- */
 function sumarTotal(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  let total = numeros.reduce((acc, precio) => acc + precio, 0);
+  return total;
 }
 
 /* --------------------------------------------------------------------------
@@ -20,19 +22,25 @@ function sumarTotal(numeros) {
 -------------------------------------------------------------------------- */
 function multiplicarTodo(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  let total = numeros.reduce((acc, precio) => acc * precio, 1);
+  return total;
 }
 
-/* --------------------------------------------------------------------------
+/* -------------------------------------------------------------------------- DIFICIL (TUVE QUE CORROBORAR CON IA)
    KATA 3 — El Mayor
    Dado un array de números, retorná el valor máximo usando .reduce().
    (No vale Math.max con spread)
    Ej: [3, 7, 1, 9, 4] → 9
--------------------------------------------------------------------------- */
+-------------------------------------------------------------------------- */ 
 function encontrarMaximo(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  let total = numeros.reduce((acumulacion, numeroActual) => numeroActual > acumulacion ? numeroActual : acumulacion, 0); 
+  //SI NUMERO ES MAYOR QUE "MAYOR", ENTONCES QUE RETORNE NUMERO, SINO, QUE RETORNE EL MAYOR PARA LA SIG VUELTA, 
+  // de esta manera va a retornar siempre el mas grande, ya sea el numero que pasó (acumulacion) o el numero que se está recorriendo (numero)
+  return total;
 }
 
-/* --------------------------------------------------------------------------
+/* -------------------------------------------------------------------------- DIFICIL (HICE CON IA)
    KATA 4 — Contar Ocurrencias
    Dado un array de strings, retorná un objeto que cuente cuántas veces
    aparece cada string.
@@ -40,6 +48,11 @@ function encontrarMaximo(numeros) {
 -------------------------------------------------------------------------- */
 function contarOcurrencias(arr) {
   // TU CÓDIGO AQUÍ 👇
+  let contadorStrings = arr.reduce((contador,letra) => {
+    contador[letra] = contador[letra] ? contador[letra] + 1 : 1; //CONTADOR ES UN OBJETO. ESTOY DEFINIENDO O ACTUALIZANDO LA KEY "letra" con el valor que tiene esa key, y si no lo tiene, al ser "undefined" le otorgo yo el valor 1.
+    return contador;
+  }, {}) 
+  return contadorStrings;
 }
 
 /* --------------------------------------------------------------------------
@@ -49,6 +62,13 @@ function contarOcurrencias(arr) {
 -------------------------------------------------------------------------- */
 function aplanar(arrayDeArrays) {
   // TU CÓDIGO AQUÍ 👇
+  let arrayPlano = arrayDeArrays.reduce((arrayFinal, array) => {
+    array.forEach((element) => {      //recorro los sub-arrays para pushear uno por uno al arrayFinal
+      arrayFinal.push(element)
+    });
+    return arrayFinal;
+  }, [])
+  return arrayPlano;
 }
 
 /* --------------------------------------------------------------------------
@@ -59,6 +79,10 @@ function aplanar(arrayDeArrays) {
 -------------------------------------------------------------------------- */
 function totalCarrito(items) {
   // TU CÓDIGO AQUÍ 👇
+  let importeFinal = items.reduce((importe,item) => {
+    return importe = importe + (item['precio'] * item['cantidad'])    //el importe suma el precio del item que se esta trabajando multiplicado por su cantidad
+  }, 0);
+  return importeFinal;
 }
 
 /* --------------------------------------------------------------------------
@@ -70,6 +94,17 @@ function totalCarrito(items) {
 -------------------------------------------------------------------------- */
 function agruparPorCategoria(productos) {
   // TU CÓDIGO AQUÍ 👇
+  let objetoCategorizado = productos.reduce((objeto,producto) => {
+    if (objeto[producto.categoria]){  //si existe valor para esa key
+      objeto[producto.categoria].push(producto.nombre); //entonces agrega otro elemento
+    } 
+    else{ //sino existe valor para esa key
+      objeto[producto.categoria] = []; //entonces crea el valor (que seria un array vacio por el momento)
+      objeto[producto.categoria].push(producto.nombre) //y le agrega el primer elemento que corresponde a la key
+    }
+    return objeto;
+  },{})
+  return objetoCategorizado;
 }
 
 /* --------------------------------------------------------------------------
@@ -80,6 +115,9 @@ function agruparPorCategoria(productos) {
 -------------------------------------------------------------------------- */
 function promedio(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  let promedio = numeros.reduce((acumulacion, numero) => acumulacion = acumulacion + numero, 0) / numeros.length; //se realiza una acumulacion de suma de los numeros y luego se divide por la cantidad de datos para sacar el promedio
+  promedio = Math.round(promedio * 100) / 100; //redondeo
+  return promedio;
 }
 
 /* --------------------------------------------------------------------------
@@ -90,6 +128,8 @@ function promedio(numeros) {
 -------------------------------------------------------------------------- */
 function construirOracion(palabras) {
   // TU CÓDIGO AQUÍ 👇
+  return palabras.reduce((cadena,palabra) => cadena = cadena ? `${cadena} ${palabra}` : `${palabra}`,"");       
+  //si cadena es truthy concatena lo anterior + la palabra, si es falsy solo la palabra 
 }
 
 /* --------------------------------------------------------------------------
@@ -100,6 +140,15 @@ function construirOracion(palabras) {
 -------------------------------------------------------------------------- */
 function calcularBalance(transacciones) {
   // TU CÓDIGO AQUÍ 👇
+  return transacciones.reduce((saldoFinal,transaccion) => {
+    if (transaccion['tipo'] === 'ingreso') {              //si es un ingreso.. 
+      saldoFinal = saldoFinal + transaccion['monto'];     //se suma al saldofinal
+    }
+    else if (transaccion['tipo'] === 'egreso') {          //si es un egreso...
+      saldoFinal = saldoFinal - transaccion['monto'];     //se resta al saldofinal
+    }
+    return saldoFinal;
+  }, 0)
 }
 
 // 🚨 ¡NO TOCAR ESTA LÍNEA!
