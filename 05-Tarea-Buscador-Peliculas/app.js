@@ -18,16 +18,26 @@ const inputBusqueda = document.querySelector("#input-busqueda");
 function renderizarPeliculas(arrayPeliculas) {
   // 💡 Tip: Primero limpia el HTML del contenedor usando contenedor.innerHTML = '';
   // TU CÓDIGO AQUÍ 👇
+  contenedor.innerHTML = ''
+
+  arrayPeliculas.forEach(pelicula => {
+    contenedor.innerHTML += `
+      <div class="tarjeta">
+        <h3>${pelicula.titulo}</h3>
+        <p>Año ${pelicula.año}</p>
+      </div>
+    `
+  }); 
 }
 
 // 4. EL BUSCADOR (Event Listener + Filter)
 // Consigna: Escuchar cuando el usuario escribe en el input.
 // Capturar ese texto, usar .filter() sobre el array 'peliculas' original
 // para buscar coincidencias (usando .includes()), y volver a llamar a renderizarPeliculas().
-inputBusqueda.addEventListener("input", (evento) => {
-  const textoBuscado = evento.target.value.toLowerCase();
-
-  // TU CÓDIGO AQUÍ 👇
+inputBusqueda.addEventListener("input", (busqueda) => {
+  const textoBuscado = busqueda.target.value.toLowerCase();
+  let filtroPeliculas = peliculas.filter(pelicula => pelicula.titulo.toLowerCase().includes(textoBuscado));
+  renderizarPeliculas(filtroPeliculas);
 });
 
 // 5. INICIALIZACIÓN
