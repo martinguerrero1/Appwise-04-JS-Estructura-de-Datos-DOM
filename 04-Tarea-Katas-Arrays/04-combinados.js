@@ -32,7 +32,7 @@ function resumenNotas(alumnos) {
   let objAlumnos = alumnos.reduce((objeto,alumno) => {
     if (alumno.nota >= 6){
       if (objeto.aprobados){
-        objeto.aprobados = objeto.aprobados.push(alumno.nombre);
+        objeto.aprobados.push(alumno.nombre);
       }
       else{
         objeto.aprobados = [alumno.nombre];
@@ -40,7 +40,7 @@ function resumenNotas(alumnos) {
     }
     else if (alumno.nota < 6){
       if (objeto.reprobados){
-        objeto.reprobados = objeto.reprobados.push(alumno.nombre);
+        objeto.reprobados.push(alumno.nombre);
       }
       else{
         objeto.reprobados = [alumno.nombre];
@@ -49,7 +49,7 @@ function resumenNotas(alumnos) {
     objeto.promedio = objeto.promedio ? objeto.promedio + alumno.nota : alumno.nota;
     return objeto;
   }, {});
-  objAlumnos.promedio = (objAlumnos.promedio / alumnos.length).toFixed(2);
+  objAlumnos.promedio = Number((objAlumnos.promedio / alumnos.length).toFixed(2));
   return objAlumnos;
 }
 
@@ -101,7 +101,7 @@ function bonosPremium(usuarios) {
   // TU CÓDIGO AQUÍ 👇
   let filtroPremium = usuarios.filter(u => u.esPremium) 
   let usuariosPremium = filtroPremium.map(usuario => {
-    usuario.saldo = (usuario.saldo * 1.1).toFixed(2);
+    usuario.saldo = Number((usuario.saldo * 1.1).toFixed(2));
     return usuario;
   })
   return usuariosPremium;
@@ -152,6 +152,16 @@ function inventarioCritico(productos) {
 -------------------------------------------------------------------------- */
 function limpiarHistorial(historial) {
   // TU CÓDIGO AQUÍ 👇
+  let historialMinuscula = historial.map(e => e.toLowerCase())
+  let historialLimpio = historialMinuscula.reduce((array,busqueda,indice) => {
+    if (historialMinuscula.indexOf(busqueda) == indice){
+      if(busqueda){
+        array.push(busqueda);
+      }
+    }
+    return array;
+  },[]).sort((a,b) => a.localeCompare(b))
+  return historialLimpio;
 }
 
 /* --------------------------------------------------------------------------
@@ -163,6 +173,15 @@ function limpiarHistorial(historial) {
 -------------------------------------------------------------------------- */
 function rankingJugadores(jugadores) {
   // TU CÓDIGO AQUÍ 👇
+  let ordenPuntos = jugadores.filter(j => j.activo).sort((a,b) => b.puntos - a.puntos)
+  let top = ordenPuntos.reduce((array,jugador,indice) => {
+    if(array.length < 3){
+      // let top = indice + 1
+      array.push(`${indice+1}. ${jugador.nombre} — ${jugador.puntos} pts`)
+    }
+    return array;
+  },[])
+  return top;
 }
 
 /* --------------------------------------------------------------------------
@@ -174,6 +193,15 @@ function rankingJugadores(jugadores) {
 -------------------------------------------------------------------------- */
 function salarioPromedioTech(empleados) {
   // TU CÓDIGO AQUÍ 👇
+  let filtroEmpleados = empleados.filter(e => e.activo && e.departamento == 'tecnología');
+  let salarios = filtroEmpleados.reduce((salarios,empleado) => salarios += empleado.salario,0);
+  let salariosPromedio = Number((salarios / filtroEmpleados.length).toFixed(2)) //SACO PROMEDIO, ARREGLO EN 2 DECIMALES Y LO TRANSFORMO A NUMERO CON NUMBER YA QUE TOFIXED LO TRANSFORMA A STRING
+  if (salariosPromedio){
+   return salariosPromedio;
+  }
+  else{
+   return 0;
+  }
 }
 
 // 🚨 ¡NO TOCAR ESTA LÍNEA!

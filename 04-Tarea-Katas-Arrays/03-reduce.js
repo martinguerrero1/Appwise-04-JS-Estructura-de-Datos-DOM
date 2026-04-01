@@ -34,9 +34,10 @@ function multiplicarTodo(numeros) {
 -------------------------------------------------------------------------- */ 
 function encontrarMaximo(numeros) {
   // TU CÓDIGO AQUÍ 👇
-  let total = numeros.reduce((acumulacion, numeroActual) => numeroActual > acumulacion ? numeroActual : acumulacion, 0); 
+  let total = numeros.reduce((acumulacion, numeroActual) => numeroActual > acumulacion ? numeroActual : acumulacion); 
   //SI NUMERO ES MAYOR QUE "MAYOR", ENTONCES QUE RETORNE NUMERO, SINO, QUE RETORNE EL MAYOR PARA LA SIG VUELTA, 
   // de esta manera va a retornar siempre el mas grande, ya sea el numero que pasó (acumulacion) o el numero que se está recorriendo (numero)
+  //Importante que en este caso no haya valor default para la acumulacion, asi unicamente compara los valores de el array
   return total;
 }
 
