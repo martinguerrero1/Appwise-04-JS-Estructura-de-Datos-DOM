@@ -14,6 +14,9 @@
 -------------------------------------------------------------------------- */
 function ticketCompra(productos) {
   // TU CÓDIGO AQUÍ 👇
+  let productosDisponibles = productos.filter((producto => producto.disponible)); //filtro por disponibilidad
+  let montoFinal = productosDisponibles.reduce((importeFinal,producto) => importeFinal = importeFinal + (producto.cantidad * producto.precio), 0); //sumo precio * cantidad
+  return montoFinal
 }
 
 /* --------------------------------------------------------------------------
@@ -26,6 +29,28 @@ function ticketCompra(productos) {
 -------------------------------------------------------------------------- */
 function resumenNotas(alumnos) {
   // TU CÓDIGO AQUÍ 👇
+  let objAlumnos = alumnos.reduce((objeto,alumno) => {
+    if (alumno.nota >= 6){
+      if (objeto.aprobados){
+        objeto.aprobados = objeto.aprobados.push(alumno.nombre);
+      }
+      else{
+        objeto.aprobados = [alumno.nombre];
+      }
+    }
+    else if (alumno.nota < 6){
+      if (objeto.reprobados){
+        objeto.reprobados = objeto.reprobados.push(alumno.nombre);
+      }
+      else{
+        objeto.reprobados = [alumno.nombre];
+      }
+    }
+    objeto.promedio = objeto.promedio ? objeto.promedio + alumno.nota : alumno.nota;
+    return objeto;
+  }, {});
+  objAlumnos.promedio = (objAlumnos.promedio / alumnos.length).toFixed(2);
+  return objAlumnos;
 }
 
 /* --------------------------------------------------------------------------
@@ -36,6 +61,14 @@ function resumenNotas(alumnos) {
 -------------------------------------------------------------------------- */
 function unicasEnMayusculas(palabras) {
   // TU CÓDIGO AQUÍ 👇
+  let palabrasSinDuplicar = palabras.reduce((array,palabra,indexPalabra) => {
+    if(palabras.indexOf(palabra) == indexPalabra){
+      array.push(palabra);
+    }
+    return array
+  },[])
+  
+  return palabrasSinDuplicar.map(p => p.toUpperCase());
 }
 
 /* --------------------------------------------------------------------------
@@ -46,6 +79,14 @@ function unicasEnMayusculas(palabras) {
 -------------------------------------------------------------------------- */
 function top3MasCaros(productos) {
   // TU CÓDIGO AQUÍ 👇
+  let productosCaros = productos.sort((a,b) => b.precio - a.precio)
+  let topTresCaros = productosCaros.reduce((array,producto) => {
+    if (array.length < 3){
+      array.push(producto.nombre);
+    }
+    return array;
+  },[])
+  return topTresCaros;
 }
 
 /* --------------------------------------------------------------------------
@@ -58,6 +99,12 @@ function top3MasCaros(productos) {
 -------------------------------------------------------------------------- */
 function bonosPremium(usuarios) {
   // TU CÓDIGO AQUÍ 👇
+  let filtroPremium = usuarios.filter(u => u.esPremium) 
+  let usuariosPremium = filtroPremium.map(usuario => {
+    usuario.saldo = (usuario.saldo * 1.1).toFixed(2);
+    return usuario;
+  })
+  return usuariosPremium;
 }
 
 /* --------------------------------------------------------------------------
@@ -69,6 +116,16 @@ function bonosPremium(usuarios) {
 -------------------------------------------------------------------------- */
 function ventasPorRegion(ventas) {
   // TU CÓDIGO AQUÍ 👇
+  return ventas.reduce((objeto,venta) => {
+    let reg = venta.region
+    if(venta.region in objeto){
+      objeto[reg] += venta.monto;
+    }
+    else{
+      objeto[reg] = venta.monto;
+    }
+    return objeto
+  },{})
 }
 
 /* --------------------------------------------------------------------------
@@ -81,6 +138,8 @@ function ventasPorRegion(ventas) {
 -------------------------------------------------------------------------- */
 function inventarioCritico(productos) {
   // TU CÓDIGO AQUÍ 👇
+  let filtroMinimoStock = productos.filter(producto => producto.stock < producto.minimo).sort((a,b) => a.nombre.localeCompare(b.nombre));
+  return filtroMinimoStock.map(producto => (producto.nombre).toUpperCase())
 }
 
 /* --------------------------------------------------------------------------
