@@ -6,6 +6,8 @@
 ========================================================================== */
 function aplicarDescuento(precios) {
   // TU CÓDIGO AQUÍ 👇
+  let preciosConDescuento = precios.map(precio => precio - ((precio*20)/100));
+  return preciosConDescuento;
 }
 
 /* ==========================================================================
@@ -15,6 +17,8 @@ function aplicarDescuento(precios) {
 ========================================================================== */
 function filtrarDisponibles(productos) {
   // TU CÓDIGO AQUÍ 👇
+  let productosConStock = productos.filter(producto => producto.enStock === true);
+  return productosConStock
 }
 
 /* ==========================================================================
@@ -24,6 +28,8 @@ function filtrarDisponibles(productos) {
 ========================================================================== */
 function calcularTotal(carrito) {
   // TU CÓDIGO AQUÍ 👇
+  let total = carrito.reduce((acumulacion, precio) => acumulacion + precio, 0);
+  return total
 }
 
 /* ==========================================================================
@@ -34,6 +40,8 @@ function calcularTotal(carrito) {
 ========================================================================== */
 function llamarSiguiente(salaDeEspera) {
   // TU CÓDIGO AQUÍ 👇
+    let atendido = salaDeEspera.shift();
+    return `Atendiendo a: ${atendido}`;
 }
 
 // 🚨 ¡NO TOCAR ESTA LÍNEA!
