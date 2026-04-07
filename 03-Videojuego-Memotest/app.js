@@ -8,18 +8,30 @@ const cartas = [
   { id: 6, icono: "🍇" },
   { id: 7, icono: "🍉" },
   { id: 8, icono: "🍉" },
+  { id: 9, icono: "🍓" },
+  { id: 10, icono: "🍓" },
+  { id: 11, icono: "🍍" },
+  { id: 12, icono: "🍍" },
+  { id: 13, icono: "🥝" },
+  { id: 14, icono: "🥝" },
+  { id: 15, icono: "🍑" },
+  { id: 16, icono: "🍑" }
 ];
 
 // 2. EL ALGORITMO SHUFFLE (Para mezclar las cartas al azar)
 // Este es un truco matemático hermoso para mezclar Arrays en JS
-cartas.sort(() => 0.5 - Math.random());
+function mezclarCartas(){
+  cartas.sort(() => 0.5 - Math.random());
+}
 
 // 3. ATRAPAMOS EL TABLERO DEL HTML
 const tablero = document.querySelector("#tablero");
+const reinicio = document.querySelector("#btn-Reset");
 let cartasElegidas = [];
 
 // 4. LA FÁBRICA (Dibujar las cartas en el DOM)
 function crearTablero() {
+  mezclarCartas();
   // Usamos un loop clásico para recorrer el array mezclado
   for (let i = 0; i < cartas.length; i++) {
     // Creamos un <div> en el aire (RAM)
@@ -35,6 +47,27 @@ function crearTablero() {
     // Lo inyectamos en el HTML real
     tablero.appendChild(carta);
   }
+}
+
+function reiniciarTablero(){
+  
+  const cartasDOM = document.querySelectorAll(".carta");
+  cartasDOM.forEach(carta => {
+    carta.classList.remove("volteada");
+    carta.classList.remove("resuelta");
+    carta.textContent = '';
+  });
+
+  //reseteo valores
+  cartasElegidas = [];
+
+  //elimino cartas
+  cartasDOM.forEach(element => {
+    element.remove(); 
+  });
+
+  //creo nuevo tablero
+  crearTablero();
 }
 
 // 5. LA LÓGICA DE JUEGO
@@ -59,7 +92,7 @@ function voltearCarta(evento) {
 
   // Si ya tocó 2 cartas, verificamos si son iguales
   if (cartasElegidas.length === 2) {
-    setTimeout(verificarPareja, 500);
+    setTimeout(verificarPareja, 200);
   }
 }
 
@@ -86,3 +119,5 @@ function verificarPareja() {
 
 // ¡ARRANCAMOS EL JUEGO!
 crearTablero();
+reinicio.addEventListener("click", reiniciarTablero);
+
