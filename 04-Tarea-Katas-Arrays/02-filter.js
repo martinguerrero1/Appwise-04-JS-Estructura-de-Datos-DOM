@@ -11,6 +11,10 @@
 -------------------------------------------------------------------------- */
 function soloAdultos(edades) {
   // TU CÓDIGO AQUÍ 👇
+  let edadesMayores = edades.filter(edad => {
+    return edad >= 18;
+  })
+  return edadesMayores
 }
 
 /* --------------------------------------------------------------------------
@@ -20,6 +24,10 @@ function soloAdultos(edades) {
 -------------------------------------------------------------------------- */
 function palabrasLargas(palabras) {
   // TU CÓDIGO AQUÍ 👇
+  let palabrasCincoCaracteres = palabras.filter(palabra => {
+    return palabra.length > 5;
+  })
+  return palabrasCincoCaracteres;
 }
 
 /* --------------------------------------------------------------------------
@@ -29,6 +37,10 @@ function palabrasLargas(palabras) {
 -------------------------------------------------------------------------- */
 function enStock(productos) {
   // TU CÓDIGO AQUÍ 👇
+  let stockTrue = productos.filter(producto => {
+    return producto.enStock == true;
+  })
+  return stockTrue
 }
 
 /* --------------------------------------------------------------------------
@@ -38,6 +50,8 @@ function enStock(productos) {
 -------------------------------------------------------------------------- */
 function sinNegativos(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  let numerosMayores = numeros.filter(num => num >= 0)
+  return numerosMayores;
 }
 
 /* --------------------------------------------------------------------------
@@ -47,6 +61,10 @@ function sinNegativos(numeros) {
 -------------------------------------------------------------------------- */
 function emailsValidos(emails) {
   // TU CÓDIGO AQUÍ 👇
+  let emailsVerificados = emails.filter(email => {
+    return email.includes('@') && email.includes('.')
+  })
+  return emailsVerificados;
 }
 
 /* --------------------------------------------------------------------------
@@ -56,6 +74,8 @@ function emailsValidos(emails) {
 -------------------------------------------------------------------------- */
 function solosPares(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  let numerosPares = numeros.filter(num => num%2 == 0)
+  return numerosPares;
 }
 
 /* --------------------------------------------------------------------------
@@ -65,6 +85,10 @@ function solosPares(numeros) {
 -------------------------------------------------------------------------- */
 function usuariosActivos(usuarios) {
   // TU CÓDIGO AQUÍ 👇
+  let usuariosActivos = usuarios.filter(usuario => {
+    return usuario.activo == true;
+  })
+  return usuariosActivos;
 }
 
 /* --------------------------------------------------------------------------
@@ -75,6 +99,8 @@ function usuariosActivos(usuarios) {
 -------------------------------------------------------------------------- */
 function eliminarFalsy(arr) {
   // TU CÓDIGO AQUÍ 👇
+  let valoresTruthy = arr.filter(elemento => elemento);
+  return valoresTruthy;
 }
 
 /* --------------------------------------------------------------------------
@@ -85,6 +111,10 @@ function eliminarFalsy(arr) {
 -------------------------------------------------------------------------- */
 function filtroPrecio(precios, rango) {
   // TU CÓDIGO AQUÍ 👇
+  let preciosFiltrados = precios.filter(precio => {
+    return precio >= rango.min && precio <= rango.max;
+  })
+  return preciosFiltrados;
 }
 
 /* --------------------------------------------------------------------------
@@ -95,6 +125,8 @@ function filtroPrecio(precios, rango) {
 -------------------------------------------------------------------------- */
 function sinDuplicados(numeros) {
   // TU CÓDIGO AQUÍ 👇
+  let numerosNoDuplicados = numeros.filter((num,index) => numeros.indexOf(num) == index) 
+  return numerosNoDuplicados;
 }
 
 // 🚨 ¡NO TOCAR ESTA LÍNEA!
